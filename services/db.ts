@@ -103,7 +103,7 @@ export const db = {
           status,
           type
         }, {
-          onConflict: 'subject_id,date'
+          onConflict: 'subject_id,date,type'
         })
         .select()
         .single();

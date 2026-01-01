@@ -12,18 +12,18 @@
   --bg-surface: #0f172a;
   --bg-card: rgba(15, 23, 42, 0.6);
 
-  /* Vibrant Accents */
-  --accent-primary: #6366f1;
-  --accent-secondary: #a855f7;
+  /* Vibrant Accents - Clean Blue Theme */
+  --accent-primary: #3b82f6;
+  --accent-secondary: #60a5fa;
   --accent-cyan: #06b6d4;
   --accent-rose: #f43f5e;
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  /* Gradients - Clean and Subtle */
+  --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
   --gradient-dark: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
   --gradient-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
   --gradient-text: linear-gradient(to right, #e2e8f0, #ffffff);
-  --gradient-glow: conic-gradient(from 180deg at 50% 50%, #6366f1 0deg, #a855f7 180deg, #6366f1 360deg);
+  --gradient-glow: conic-gradient(from 180deg at 50% 50%, #3b82f6 0deg, #60a5fa 180deg, #3b82f6 360deg);
 
   /* Glass Effect */
   --glass-bg: rgba(15, 23, 42, 0.6);
@@ -88,8 +88,8 @@ body::before {
   width: 100vw;
   height: 100vh;
   background:
-    radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
-    radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.15), transparent 25%);
+    radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(96, 165, 250, 0.08), transparent 25%);
   z-index: -2;
   animation: bgPulse 10s ease-in-out infinite alternate;
 }
@@ -233,7 +233,7 @@ button {
   color: white;
   padding: 14px 28px;
   border-radius: var(--radius-md);
-  box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4);
+  box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.3);
 }
 
 .btn-primary::before {
@@ -249,7 +249,7 @@ button {
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 15px 30px -5px rgba(168, 85, 247, 0.5);
+  box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.4);
 }
 
 .btn-primary:hover::before {
