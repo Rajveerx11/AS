@@ -89,7 +89,7 @@ export const db = {
       return data || [];
     },
 
-    mark: async (subject_id: string, date: string, status: 'present' | 'absent' | 'no_class', type: 'theory' | 'practical' = 'theory'): Promise<AttendanceRecord> => {
+    mark: async (subject_id: string, date: string, status: 'present' | 'absent' | 'no_class', type: 'theory' | 'practical' = 'theory', topic?: string): Promise<AttendanceRecord> => {
       const user_id = await getUserId();
 
       // Upsert - insert or update if exists
@@ -101,7 +101,8 @@ export const db = {
           date,
           day_of_week: getDayOfWeek(date),
           status,
-          type
+          type,
+          topic: topic || null
         }, {
           onConflict: 'subject_id,date,type'
         })

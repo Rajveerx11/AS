@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { db } from '../services/db';
 import { Subject, AttendanceRecord, Task } from '../types';
 import { calculateAttendance } from '../utils/calculations';
-import { Check, X, Plus, Loader2, Calendar, ChevronRight, TrendingUp, Sparkles, BookOpen, CheckSquare, Clock } from 'lucide-react';
+import { Check, X, Plus, Loader2, Calendar, ChevronRight, TrendingUp, Sparkles, BookOpen, CheckSquare, Clock, MessageSquare } from 'lucide-react';
 
 const TodayView: React.FC = () => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -12,6 +12,8 @@ const TodayView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [markingId, setMarkingId] = useState<string | null>(null);
   const [attendanceType, setAttendanceType] = useState<'theory' | 'practical'>('theory');
+  const [expandedSubjectId, setExpandedSubjectId] = useState<string | null>(null);
+  const [topicInputs, setTopicInputs] = useState<Record<string, string>>({});
   const today = new Date().toISOString().split('T')[0];
 
   useEffect(() => {
@@ -36,16 +38,35 @@ const TodayView: React.FC = () => {
     }
   };
 
-  const markAttendance = async (subjectId: string, status: 'present' | 'absent' | 'no_class') => {
+  const markAttendance = async (subjectId: string, status: 'present' | 'absent' | 'no_class', topic?: string) => {
     try {
       setMarkingId(subjectId);
-      await db.attendance.mark(subjectId, today, status, attendanceType);
+      await db.attendance.mark(subjectId, today, status, attendanceType, topic);
+      setExpandedSubjectId(null);
+      setTopicInputs(prev => ({ ...prev, [subjectId]: '' }));
       await loadData();
     } catch (error) {
       console.error('Error marking attendance:', error);
     } finally {
       setMarkingId(null);
     }
+  };
+
+  const handlePresentClick = (subjectId: string) => {
+    if (expandedSubjectId === subjectId) {
+      setExpandedSubjectId(null);
+    } else {
+      setExpandedSubjectId(subjectId);
+    }
+  };
+
+  const handleTopicChange = (subjectId: string, value: string) => {
+    setTopicInputs(prev => ({ ...prev, [subjectId]: value }));
+  };
+
+  const confirmPresent = (subjectId: string) => {
+    const topic = topicInputs[subjectId] || '';
+    markAttendance(subjectId, 'present', topic.trim() || undefined);
   };
 
   const getSubjectTodayRecord = (subjectId: string) => {
@@ -146,8 +167,8 @@ const TodayView: React.FC = () => {
             <button
               onClick={() => setAttendanceType('theory')}
               className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${attendanceType === 'theory'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/20'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/20'
+                : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
             >
               Theory
@@ -155,8 +176,8 @@ const TodayView: React.FC = () => {
             <button
               onClick={() => setAttendanceType('practical')}
               className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${attendanceType === 'practical'
-                  ? 'bg-purple-600 text-white shadow-lg shadow-purple-900/20'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                ? 'bg-purple-600 text-white shadow-lg shadow-purple-900/20'
+                : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
             >
               Practical
@@ -257,43 +278,96 @@ const TodayView: React.FC = () => {
                           Absent
                         </button>
                         <button
-                          onClick={() => markAttendance(subject.id, 'present')}
+                          onClick={() => handlePresentClick(subject.id)}
                           disabled={isMarking}
                           className="btn-mark btn-present"
+                          style={{
+                            background: expandedSubjectId === subject.id ? 'rgba(34, 197, 94, 0.3)' : undefined
+                          }}
                         >
                           {isMarking ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
                           Present
                         </button>
                       </div>
                     ) : (
-                      <div
-                        className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium"
-                        style={{
-                          background: todayRecord.status === 'present'
-                            ? 'rgba(34, 197, 94, 0.15)'
-                            : todayRecord.status === 'no_class'
-                              ? 'rgba(139, 92, 246, 0.15)'
-                              : 'rgba(255,255,255,0.05)',
-                          color: todayRecord.status === 'present'
-                            ? '#4ade80'
-                            : todayRecord.status === 'no_class'
-                              ? '#a78bfa'
-                              : '#94a3b8',
-                          border: `1px solid ${todayRecord.status === 'present'
-                            ? 'rgba(34, 197, 94, 0.3)'
-                            : todayRecord.status === 'no_class'
-                              ? 'rgba(139, 92, 246, 0.3)'
-                              : 'rgba(255,255,255,0.1)'
-                            }`
-                        }}
-                      >
-                        {todayRecord.status === 'present' ? <Check size={16} /> :
-                          todayRecord.status === 'no_class' ? <Calendar size={16} /> : <X size={16} />}
-                        {todayRecord.status === 'present' ? 'Present' :
-                          todayRecord.status === 'no_class' ? 'No Class' : 'Absent'}
+                      <div className="flex flex-col items-end gap-2">
+                        <div
+                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium"
+                          style={{
+                            background: todayRecord.status === 'present'
+                              ? 'rgba(34, 197, 94, 0.15)'
+                              : todayRecord.status === 'no_class'
+                                ? 'rgba(139, 92, 246, 0.15)'
+                                : 'rgba(255,255,255,0.05)',
+                            color: todayRecord.status === 'present'
+                              ? '#4ade80'
+                              : todayRecord.status === 'no_class'
+                                ? '#a78bfa'
+                                : '#94a3b8',
+                            border: `1px solid ${todayRecord.status === 'present'
+                              ? 'rgba(34, 197, 94, 0.3)'
+                              : todayRecord.status === 'no_class'
+                                ? 'rgba(139, 92, 246, 0.3)'
+                                : 'rgba(255,255,255,0.1)'
+                              }`
+                          }}
+                        >
+                          {todayRecord.status === 'present' ? <Check size={16} /> :
+                            todayRecord.status === 'no_class' ? <Calendar size={16} /> : <X size={16} />}
+                          {todayRecord.status === 'present' ? 'Present' :
+                            todayRecord.status === 'no_class' ? 'No Class' : 'Absent'}
+                        </div>
+                        {todayRecord.status === 'present' && todayRecord.topic && (
+                          <div className="flex items-center gap-2 text-xs text-slate-400">
+                            <MessageSquare size={12} />
+                            <span className="truncate max-w-[200px]">{todayRecord.topic}</span>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
+
+                  {/* Topic Input Section */}
+                  {expandedSubjectId === subject.id && !isMarked && (
+                    <div
+                      className="mt-4 pt-4 border-t border-white/10 animate-fade-in"
+                      style={{ animationDuration: '0.2s' }}
+                    >
+                      <div className="flex items-center gap-2 mb-3">
+                        <MessageSquare size={16} style={{ color: '#60a5fa' }} />
+                        <label className="text-sm font-medium text-slate-300" style={{ marginBottom: 0 }}>
+                          What was taught today?
+                        </label>
+                      </div>
+                      <div className="flex gap-3">
+                        <input
+                          type="text"
+                          value={topicInputs[subject.id] || ''}
+                          onChange={(e) => handleTopicChange(subject.id, e.target.value)}
+                          placeholder="e.g., Introduction to Arrays, Chapter 5 concepts..."
+                          className="flex-1"
+                          style={{
+                            padding: '12px 16px',
+                            fontSize: '14px',
+                            background: 'rgba(15, 23, 42, 0.6)',
+                            borderRadius: '12px'
+                          }}
+                        />
+                        <button
+                          onClick={() => confirmPresent(subject.id)}
+                          disabled={isMarking}
+                          className="btn-primary"
+                          style={{ padding: '12px 20px', borderRadius: '12px' }}
+                        >
+                          {isMarking ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
+                          Confirm
+                        </button>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-2">
+                        Optional: Add a brief note about today's class topic
+                      </p>
+                    </div>
+                  )}
                 </div>
               );
             })}

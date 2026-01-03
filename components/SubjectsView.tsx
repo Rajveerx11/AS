@@ -4,6 +4,7 @@ import { db } from '../services/db';
 import { Subject, AttendanceRecord } from '../types';
 import { calculateAttendance } from '../utils/calculations';
 import SubjectHistoryModal from './SubjectHistoryModal';
+import ConfirmModal from './ConfirmModal';
 import { Plus, Trash2, AlertTriangle, CheckCircle, Loader2, X, TrendingUp, TrendingDown, BookOpen, Target, Pencil, User, Clock } from 'lucide-react';
 
 const SubjectsView: React.FC = () => {
@@ -24,6 +25,10 @@ const SubjectsView: React.FC = () => {
 
   // History state
   const [viewingSubject, setViewingSubject] = useState<Subject | null>(null);
+
+  // Delete confirmation state
+  const [deleteSubjectId, setDeleteSubjectId] = useState<string | null>(null);
+  const subjectToDelete = subjects.find(s => s.id === deleteSubjectId);
 
   useEffect(() => {
     loadData();
@@ -69,13 +74,12 @@ const SubjectsView: React.FC = () => {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm('Delete this subject and all attendance data?')) {
-      try {
-        await db.subjects.delete(id);
-        await loadData();
-      } catch (error) {
-        console.error('Error deleting subject:', error);
-      }
+    try {
+      await db.subjects.delete(id);
+      setDeleteSubjectId(null);
+      await loadData();
+    } catch (error) {
+      console.error('Error deleting subject:', error);
     }
   };
 
@@ -382,7 +386,7 @@ const SubjectsView: React.FC = () => {
                         <Clock size={18} />
                       </button>
                       <button
-                        onClick={() => handleDelete(subject.id)}
+                        onClick={() => setDeleteSubjectId(subject.id)}
                         className="btn-icon"
                         title="Delete subject"
                       >
@@ -472,6 +476,16 @@ const SubjectsView: React.FC = () => {
           onClose={() => setViewingSubject(null)}
         />
       )}
+      <ConfirmModal
+        isOpen={!!deleteSubjectId}
+        title="Delete Subject"
+        message={`Are you sure you want to delete "${subjectToDelete?.name}" and all its attendance data? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        destructive={true}
+        onConfirm={() => deleteSubjectId && handleDelete(deleteSubjectId)}
+        onCancel={() => setDeleteSubjectId(null)}
+      />
     </div>
   );
 };

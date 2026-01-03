@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS attendance (
   day_of_week TEXT,
   status TEXT CHECK (status IN ('present', 'absent', 'no_class')) NOT NULL,
   type TEXT DEFAULT 'theory' CHECK (type IN ('theory', 'practical')),
+  topic TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(subject_id, date, type)
 );

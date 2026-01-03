@@ -5,10 +5,11 @@ import Layout from './components/Layout';
 import TodayView from './components/TodayView';
 import SubjectsView from './components/SubjectsView';
 import TasksView from './components/TasksView';
+import CalendarView from './components/CalendarView';
 import AuthPage from './components/AuthPage';
 import { Loader2 } from 'lucide-react';
 
-type View = 'today' | 'subjects' | 'tasks';
+type View = 'today' | 'subjects' | 'tasks' | 'calendar';
 
 const AppContent: React.FC = () => {
   const { user, loading } = useAuth();
@@ -34,6 +35,7 @@ const AppContent: React.FC = () => {
       case 'today': return <TodayView />;
       case 'subjects': return <SubjectsView />;
       case 'tasks': return <TasksView />;
+      case 'calendar': return <CalendarView />;
       default: return <TodayView />;
     }
   };

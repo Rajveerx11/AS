@@ -20,6 +20,7 @@ export interface AttendanceRecord {
   day_of_week: string;
   status: AttendanceStatus;
   type: 'theory' | 'practical';
+  topic?: string;
   created_at?: string;
 }
 

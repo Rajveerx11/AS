@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Home, BookOpen, CheckSquare, LogOut, Sparkles } from 'lucide-react';
+import { Home, BookOpen, CheckSquare, LogOut, Sparkles, Calendar } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 interface LayoutProps {
@@ -14,6 +14,7 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, onViewChange }) =
 
   const navItems = [
     { id: 'today', label: 'Today', icon: Home },
+    { id: 'calendar', label: 'Calendar', icon: Calendar },
     { id: 'subjects', label: 'Subjects', icon: BookOpen },
     { id: 'tasks', label: 'Tasks', icon: CheckSquare },
   ];

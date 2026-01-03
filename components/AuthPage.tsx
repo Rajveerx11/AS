@@ -240,7 +240,7 @@ const AuthPage: React.FC = () => {
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
-                                        minLength={6}
+                                        minLength={8}
                                         placeholder="••••••••"
                                         className="w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-slate-500 transition-all"
                                         style={{
@@ -260,7 +260,7 @@ const AuthPage: React.FC = () => {
                                 </div>
                                 {!isLogin && (
                                     <p className="text-xs text-slate-500 mt-2">
-                                        Must be at least 6 characters
+                                        Must be at least 8 characters
                                     </p>
                                 )}
                             </div>
