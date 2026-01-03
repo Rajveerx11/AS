@@ -122,7 +122,7 @@ const TasksView: React.FC = () => {
 
       {/* Filter Tabs */}
       <div
-        className="inline-flex gap-1 p-1.5 rounded-2xl"
+        className="flex flex-wrap sm:inline-flex items-center gap-2 p-2 rounded-2xl"
         style={{ background: 'rgba(30, 41, 59, 0.6)', border: '1px solid rgba(255,255,255,0.1)' }}
       >
         {([
@@ -133,7 +133,7 @@ const TasksView: React.FC = () => {
           <button
             key={f.key}
             onClick={() => setFilter(f.key)}
-            className="px-5 py-2.5 rounded-xl text-sm font-medium transition-all flex items-center gap-2"
+            className="flex-1 sm:flex-none px-6 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-3"
             style={{
               background: filter === f.key ? 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)' : 'transparent',
               color: filter === f.key ? 'white' : '#94a3b8',
@@ -142,9 +142,10 @@ const TasksView: React.FC = () => {
           >
             {f.label}
             <span
-              className="text-xs px-2 py-0.5 rounded-full"
+              className="text-xs px-2.5 py-0.5 rounded-full font-bold"
               style={{
                 background: filter === f.key ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.1)',
+                color: filter === f.key ? 'white' : '#64748b'
               }}
             >
               {f.count}
@@ -314,8 +315,8 @@ const TasksView: React.FC = () => {
                         {task.title}
                       </h4>
                       <span className={`badge ${task.priority === 'High' ? 'badge-danger' :
-                          task.priority === 'Medium' ? 'badge-warning' :
-                            'badge-accent'
+                        task.priority === 'Medium' ? 'badge-warning' :
+                          'badge-accent'
                         }`}>
                         {task.priority}
                       </span>
