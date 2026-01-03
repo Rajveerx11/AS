@@ -92,15 +92,15 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, onViewChange }) =
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 px-4">
-          <div className="space-y-2">
+        <nav className="flex-1 px-6 py-6">
+          <div className="space-y-3">
             {navItems.map((item) => {
               const isActive = activeView === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => onViewChange(item.id)}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all relative overflow-hidden"
+                  className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all relative overflow-hidden group"
                   style={{
                     background: isActive
                       ? 'linear-gradient(90deg, rgba(59, 130, 246, 0.2) 0%, transparent 100%)'
@@ -122,12 +122,12 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, onViewChange }) =
                 >
                   {isActive && (
                     <div
-                      className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full"
+                      className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-10 rounded-r-full"
                       style={{ background: 'linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%)' }}
                     />
                   )}
-                  <item.icon size={20} strokeWidth={isActive ? 2.5 : 2} />
-                  <span className="font-medium">{item.label}</span>
+                  <item.icon size={24} strokeWidth={isActive ? 2.5 : 2} className="shrink-0" />
+                  <span className="font-semibold text-base">{item.label}</span>
                 </button>
               );
             })}
@@ -135,14 +135,14 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, onViewChange }) =
         </nav>
 
         {/* User Section */}
-        <div className="p-4" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+        <div className="p-6" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
           {user && (
             <div
-              className="flex items-center gap-3 px-4 py-3 rounded-xl mb-3"
+              className="flex items-center gap-4 px-5 py-4 rounded-2xl mb-4"
               style={{ background: 'rgba(255,255,255,0.05)' }}
             >
               <div
-                className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold"
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-lg font-bold shrink-0"
                 style={{
                   background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
                   color: 'white'
@@ -151,28 +151,31 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, onViewChange }) =
                 {user.email.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-white truncate">
+                <p className="text-base font-semibold text-white truncate">
                   {user.email.split('@')[0]}
                 </p>
-                <p className="text-xs text-slate-500 truncate">{user.email}</p>
+                <p className="text-sm text-slate-400 truncate opacity-80">{user.email}</p>
               </div>
             </div>
           )}
 
           <button
             onClick={() => signOut()}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl w-full transition-all text-slate-400"
+            className="flex items-center justify-center gap-3 px-5 py-4 rounded-2xl w-full transition-all text-slate-400 font-medium hover:text-white border border-transparent hover:border-white/10"
+            style={{ background: 'transparent' }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)';
+              e.currentTarget.style.background = 'rgba(239, 68, 68, 0.15)';
               e.currentTarget.style.color = '#f87171';
+              e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.2)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'transparent';
               e.currentTarget.style.color = '#94a3b8';
+              e.currentTarget.style.borderColor = 'transparent';
             }}
           >
-            <LogOut size={20} />
-            <span className="font-medium">Sign out</span>
+            <LogOut size={22} />
+            <span>Sign out</span>
           </button>
         </div>
       </aside>
