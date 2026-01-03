@@ -1438,3 +1438,32 @@ button {
 .gap-0\.5 {
   gap: 0.125rem;
 }
+
+/* Toggle Button Fixes */
+.bg-blue-600 {
+  background-color: #2563eb;
+}
+
+.bg-purple-600 {
+  background-color: #9333ea;
+}
+
+.bg-slate-800\/50 {
+  background-color: rgba(30, 41, 59, 0.5);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-blue-900\/20 {
+  box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.2);
+}
+
+.shadow-purple-900\/20 {
+  box-shadow: 0 10px 15px -3px rgba(88, 28, 135, 0.2);
+}
+
+.self-start {
+  align-self: flex-start;
+}
