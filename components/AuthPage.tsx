@@ -148,7 +148,7 @@ const AuthPage: React.FC = () => {
                 </div>
 
                 <div className="relative z-10 text-sm text-slate-500">
-                    © 2024 AttendanceAI. Built for students who value their time.
+                    © 2026 AttendanceAI. Built for students who value their time.
                 </div>
             </div>
 
@@ -332,8 +332,8 @@ const AuthPage: React.FC = () => {
                                     setError('');
                                     setSuccess('');
                                 }}
-                                className="text-sm font-semibold mt-2 transition-all bg-transparent hover:bg-transparent border-none outline-none focus:outline-none"
-                                style={{ color: '#3b82f6', backgroundColor: 'transparent' }}
+                                className="text-sm font-semibold mt-2 transition-all"
+                                style={{ color: '#3b82f6', backgroundColor: 'transparent', border: 'none', boxShadow: 'none', outline: 'none', padding: 0 }}
                                 onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'}
                                 onMouseLeave={(e) => e.currentTarget.style.color = '#3b82f6'}
                             >
