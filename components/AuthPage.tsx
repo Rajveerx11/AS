@@ -124,7 +124,7 @@ const AuthPage: React.FC = () => {
 
             {/* Right Side - Auth Form (Full width mobile, half width desktop) */}
             <div className="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-12 bg-[#030712]">
-                <div className="w-full max-w-md">
+                <div className="w-full max-w-xl">
                     {/* Mobile Logo (Visible only on mobile) */}
                     <div className="lg:hidden text-center mb-10">
                         <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-gradient-to-br from-blue-500 to-violet-600 shadow-lg shadow-blue-500/40">
@@ -135,19 +135,19 @@ const AuthPage: React.FC = () => {
                     </div>
 
                     {/* Form Card */}
-                    <div className="p-8 md:p-10 rounded-3xl bg-slate-900/50 backdrop-blur-xl border border-white/10 shadow-2xl">
+                    <div className="p-8 md:p-12 rounded-3xl bg-slate-900/50 backdrop-blur-xl border border-white/10 shadow-2xl">
                         <div className="mb-8">
-                            <h2 className="text-2xl font-bold text-white">
+                            <h2 className="text-3xl font-bold text-white">
                                 {isLogin ? 'Welcome back' : 'Get started'}
                             </h2>
-                            <p className="text-slate-400 mt-2">
+                            <p className="text-slate-400 mt-2 text-lg">
                                 {isLogin ? 'Sign in to continue tracking' : 'Create your free account'}
                             </p>
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div>
-                                <label className="block text-sm font-medium text-slate-300 mb-2">
+                                <label className="block text-sm font-medium text-slate-300 mb-2 uppercase tracking-wider">
                                     Email address
                                 </label>
                                 <div className="relative group">
@@ -161,13 +161,13 @@ const AuthPage: React.FC = () => {
                                         onChange={(e) => setEmail(e.target.value)}
                                         required
                                         placeholder="you@university.edu"
-                                        className="w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-slate-500 transition-all bg-slate-900/80 border border-white/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none"
+                                        className="w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-slate-500 transition-all bg-slate-900/80 border border-white/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none text-lg"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-slate-300 mb-2">
+                                <label className="block text-sm font-medium text-slate-300 mb-2 uppercase tracking-wider">
                                     Password
                                 </label>
                                 <div className="relative group">
@@ -182,7 +182,7 @@ const AuthPage: React.FC = () => {
                                         required
                                         minLength={8}
                                         placeholder="••••••••"
-                                        className="w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-slate-500 transition-all bg-slate-900/80 border border-white/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none"
+                                        className="w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-slate-500 transition-all bg-slate-900/80 border border-white/10 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 outline-none text-lg"
                                     />
                                 </div>
                                 {!isLogin && (
@@ -209,21 +209,21 @@ const AuthPage: React.FC = () => {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full py-4 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-blue-500 to-violet-600 hover:shadow-lg hover:shadow-blue-500/25 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-full py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-blue-500 to-violet-600 hover:shadow-lg hover:shadow-blue-500/25 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed text-lg"
                             >
                                 {loading ? (
-                                    <Loader2 size={22} className="animate-spin" />
+                                    <Loader2 size={24} className="animate-spin" />
                                 ) : (
                                     <>
                                         {isLogin ? 'Sign in' : 'Create account'}
-                                        <ArrowRight size={20} />
+                                        <ArrowRight size={24} />
                                     </>
                                 )}
                             </button>
                         </form>
 
                         <div className="mt-8 pt-6 text-center border-t border-white/10">
-                            <p className="text-sm text-slate-500">
+                            <p className="text-sm text-slate-500 mb-2">
                                 {isLogin ? "Don't have an account?" : 'Already have an account?'}
                             </p>
                             <button
@@ -233,7 +233,8 @@ const AuthPage: React.FC = () => {
                                     setError('');
                                     setSuccess('');
                                 }}
-                                className="text-sm font-semibold mt-2 text-blue-500 hover:text-blue-400 transition-colors"
+                                className="text-base font-bold transition-colors bg-transparent border-none outline-none shadow-none text-blue-500 hover:text-blue-400 p-0"
+                                style={{ background: 'transparent !important', border: 'none !important', boxShadow: 'none !important' }}
                             >
                                 {isLogin ? 'Create a free account →' : 'Sign in instead →'}
                             </button>
