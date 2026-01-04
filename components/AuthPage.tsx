@@ -233,10 +233,10 @@ const AuthPage: React.FC = () => {
                                     setError('');
                                     setSuccess('');
                                 }}
-                                className="text-base font-bold transition-colors bg-transparent border-none outline-none shadow-none text-blue-500 hover:text-blue-400 p-0"
-                                style={{ background: 'transparent !important', border: 'none !important', boxShadow: 'none !important' }}
+                                className="mt-2 text-base font-semibold text-blue-400 hover:text-blue-300 hover:underline transition-all bg-transparent border-none p-0 focus:outline-none"
+                                style={{ backgroundColor: 'transparent', boxShadow: 'none', WebkitAppearance: 'none' }}
                             >
-                                {isLogin ? 'Create a free account →' : 'Sign in instead →'}
+                                {isLogin ? 'Create a free account' : 'Sign in instead'}
                             </button>
                         </div>
                     </div>
