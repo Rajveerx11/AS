@@ -8,6 +8,8 @@ export interface Subject {
   name: string;
   faculty_name?: string;
   required_percentage: number;
+  total_theory_classes: number;
+  total_practical_classes: number;
   archived: boolean;
   created_at: string;
 }

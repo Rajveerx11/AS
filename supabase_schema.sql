@@ -9,6 +9,8 @@ CREATE TABLE IF NOT EXISTS subjects (
   user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
   name TEXT NOT NULL,
   required_percentage INTEGER DEFAULT 75,
+  total_theory_classes INTEGER DEFAULT 0,
+  total_practical_classes INTEGER DEFAULT 0,
   archived BOOLEAN DEFAULT FALSE,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );

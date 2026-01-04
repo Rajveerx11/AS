@@ -207,7 +207,7 @@ const TodayView: React.FC = () => {
         ) : (
           <div className="space-y-3">
             {subjects.map((subject, index) => {
-              const stats = calculateAttendance(subject, records.filter(r => r.subject_id === subject.id));
+              const stats = calculateAttendance(subject, records.filter(r => r.subject_id === subject.id), attendanceType);
               const todayRecord = getSubjectTodayRecord(subject.id);
               const isMarked = !!todayRecord;
               const isMarking = markingId === subject.id;

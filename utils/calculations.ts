@@ -3,13 +3,32 @@ import { AttendanceRecord, AttendanceStats, Subject } from '../types';
 
 export const calculateAttendance = (
   subject: Subject,
-  records: AttendanceRecord[]
+  records: AttendanceRecord[],
+  type?: 'theory' | 'practical'
 ): AttendanceStats => {
-  // Filter out 'no_class' records - they don't count towards attendance
-  const countableRecords = records.filter(r => r.status !== 'no_class');
+  // Filter by type if specified
+  let filteredRecords = records;
+  if (type) {
+    filteredRecords = records.filter(r => r.type === type || (!r.type && type === 'theory'));
+  }
 
-  const total = countableRecords.length;
-  const attended = countableRecords.filter(r => r.status === 'present').length;
+  // Filter out 'no_class' records - they don't count towards attendance
+  const countableRecords = filteredRecords.filter(r => r.status !== 'no_class');
+
+  const attendedFromRecords = countableRecords.filter(r => r.status === 'present').length;
+  const totalFromRecords = countableRecords.length;
+
+  // Use manual class counts if set (greater than 0), otherwise use record counts
+  let total = totalFromRecords;
+  let attended = attendedFromRecords;
+
+  if (type === 'theory' && subject.total_theory_classes > 0) {
+    total = subject.total_theory_classes;
+    // attended stays from records, but total is manual
+  } else if (type === 'practical' && subject.total_practical_classes > 0) {
+    total = subject.total_practical_classes;
+  }
+
   const percentage = total === 0 ? 100 : (attended / total) * 100;
   const threshold = subject.required_percentage / 100;
 

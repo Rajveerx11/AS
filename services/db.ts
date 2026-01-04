@@ -27,7 +27,7 @@ export const db = {
       return data || [];
     },
 
-    add: async (subject: { name: string; faculty_name?: string; required_percentage: number }): Promise<Subject> => {
+    add: async (subject: { name: string; faculty_name?: string; required_percentage: number; total_theory_classes?: number; total_practical_classes?: number }): Promise<Subject> => {
       const user_id = await getUserId();
       const { data, error } = await supabase
         .from('subjects')
@@ -36,6 +36,8 @@ export const db = {
           name: subject.name,
           faculty_name: subject.faculty_name || null,
           required_percentage: subject.required_percentage,
+          total_theory_classes: subject.total_theory_classes || 0,
+          total_practical_classes: subject.total_practical_classes || 0,
           archived: false
         })
         .select()

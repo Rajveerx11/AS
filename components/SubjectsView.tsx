@@ -16,12 +16,15 @@ const SubjectsView: React.FC = () => {
   const [newTarget, setNewTarget] = useState(75);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [attendanceType, setAttendanceType] = useState<'theory' | 'practical'>('theory');
 
   // Edit state
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [editName, setEditName] = useState('');
   const [editFaculty, setEditFaculty] = useState('');
   const [editTarget, setEditTarget] = useState(75);
+  const [editTheoryClasses, setEditTheoryClasses] = useState(0);
+  const [editPracticalClasses, setEditPracticalClasses] = useState(0);
 
   // History state
   const [viewingSubject, setViewingSubject] = useState<Subject | null>(null);
@@ -88,6 +91,8 @@ const SubjectsView: React.FC = () => {
     setEditName(subject.name);
     setEditFaculty(subject.faculty_name || '');
     setEditTarget(subject.required_percentage);
+    setEditTheoryClasses(subject.total_theory_classes || 0);
+    setEditPracticalClasses(subject.total_practical_classes || 0);
   }, []);
 
   const handleCancelEdit = useCallback(() => {
@@ -95,6 +100,8 @@ const SubjectsView: React.FC = () => {
     setEditName('');
     setEditFaculty('');
     setEditTarget(75);
+    setEditTheoryClasses(0);
+    setEditPracticalClasses(0);
   }, []);
 
   const handleSaveEdit = async (e: React.FormEvent) => {
@@ -106,12 +113,16 @@ const SubjectsView: React.FC = () => {
       await db.subjects.update(editingSubject.id, {
         name: editName.trim(),
         faculty_name: editFaculty.trim(),
-        required_percentage: editTarget
+        required_percentage: editTarget,
+        total_theory_classes: editTheoryClasses,
+        total_practical_classes: editPracticalClasses
       });
       setEditingSubject(null);
       setEditName('');
       setEditFaculty('');
       setEditTarget(75);
+      setEditTheoryClasses(0);
+      setEditPracticalClasses(0);
       await loadData();
     } catch (error) {
       console.error('Error updating subject:', error);
@@ -150,17 +161,40 @@ const SubjectsView: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex justify-between items-start">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
         <div>
           <h2 className="text-3xl font-bold text-white">Subjects</h2>
           <p className="text-slate-500 mt-1">
             {subjects.length} subject{subjects.length !== 1 ? 's' : ''} tracked
           </p>
         </div>
-        <button onClick={() => setShowAdd(true)} className="btn-primary">
-          <Plus size={20} />
-          Add Subject
-        </button>
+        <div className="flex items-center gap-3 flex-wrap">
+          {/* Attendance Type Toggle */}
+          <div className="flex bg-slate-800/50 p-1 rounded-lg border border-white/10">
+            <button
+              onClick={() => setAttendanceType('theory')}
+              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${attendanceType === 'theory'
+                ? 'bg-blue-600 text-white shadow-lg shadow-blue-900/20'
+                : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
+            >
+              Theory
+            </button>
+            <button
+              onClick={() => setAttendanceType('practical')}
+              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${attendanceType === 'practical'
+                ? 'bg-purple-600 text-white shadow-lg shadow-purple-900/20'
+                : 'text-slate-400 hover:text-white hover:bg-white/5'
+                }`}
+            >
+              Practical
+            </button>
+          </div>
+          <button onClick={() => setShowAdd(true)} className="btn-primary">
+            <Plus size={20} />
+            Add Subject
+          </button>
+        </div>
       </div>
 
       {/* Add Form Modal */}
@@ -292,6 +326,30 @@ const SubjectsView: React.FC = () => {
                 Most institutions require 75% minimum attendance
               </p>
             </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label>Total Theory Classes</label>
+                <input
+                  type="number"
+                  value={editTheoryClasses}
+                  onChange={(e) => setEditTheoryClasses(parseInt(e.target.value) || 0)}
+                  min="0"
+                  placeholder="0 = auto-count"
+                />
+                <p className="text-xs text-slate-500 mt-1">0 = auto-count from records</p>
+              </div>
+              <div>
+                <label>Total Practical Classes</label>
+                <input
+                  type="number"
+                  value={editPracticalClasses}
+                  onChange={(e) => setEditPracticalClasses(parseInt(e.target.value) || 0)}
+                  min="0"
+                  placeholder="0 = auto-count"
+                />
+                <p className="text-xs text-slate-500 mt-1">0 = auto-count from records</p>
+              </div>
+            </div>
             <div className="flex justify-end gap-3 pt-4">
               <button type="button" onClick={handleCancelEdit} className="btn-secondary" disabled={saving}>
                 Cancel
@@ -335,7 +393,7 @@ const SubjectsView: React.FC = () => {
         <div className="grid gap-6 md:grid-cols-2">
           {subjects.map((subject, index) => {
             const subRecords = records.filter(r => r.subject_id === subject.id);
-            const stats = calculateAttendance(subject, subRecords);
+            const stats = calculateAttendance(subject, subRecords, attendanceType);
             const isDanger = stats.status === 'Danger';
 
             return (
