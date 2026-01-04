@@ -33,7 +33,7 @@ const AuthPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen flex" style={{ background: '#030712' }}>
+        <div className="min-h-[100dvh] flex" style={{ background: '#030712' }}>
             {/* Left Side - Branding & Features */}
             <div
                 className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 relative overflow-hidden"
@@ -159,7 +159,7 @@ const AuthPage: React.FC = () => {
             >
                 <div className="w-full max-w-md">
                     {/* Mobile Logo */}
-                    <div className="lg:hidden text-center mb-10">
+                    <div className="lg:hidden text-center mb-6">
                         <div
                             className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
                             style={{
@@ -175,7 +175,7 @@ const AuthPage: React.FC = () => {
 
                     {/* Form Card */}
                     <div
-                        className="p-8 rounded-3xl"
+                        className="p-6 md:p-8 rounded-3xl"
                         style={{
                             background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%)',
                             backdropFilter: 'blur(20px)',
@@ -326,13 +326,14 @@ const AuthPage: React.FC = () => {
                                 {isLogin ? "Don't have an account?" : 'Already have an account?'}
                             </p>
                             <button
+                                type="button"
                                 onClick={() => {
                                     setIsLogin(!isLogin);
                                     setError('');
                                     setSuccess('');
                                 }}
-                                className="text-sm font-semibold mt-2 transition-all"
-                                style={{ color: '#3b82f6' }}
+                                className="text-sm font-semibold mt-2 transition-all bg-transparent hover:bg-transparent border-none outline-none focus:outline-none"
+                                style={{ color: '#3b82f6', backgroundColor: 'transparent' }}
                                 onMouseEnter={(e) => e.currentTarget.style.color = '#60a5fa'}
                                 onMouseLeave={(e) => e.currentTarget.style.color = '#3b82f6'}
                             >

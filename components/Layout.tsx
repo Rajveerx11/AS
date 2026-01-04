@@ -60,6 +60,12 @@ const Layout: React.FC<LayoutProps> = ({ children, activeView, onViewChange }) =
           </div>
           <span className="font-semibold text-white">AttendanceAI</span>
         </div>
+        <button
+          onClick={() => signOut()}
+          className="p-2 -mr-2 text-slate-400 active:text-white"
+        >
+          <LogOut size={20} />
+        </button>
       </header>
 
       {/* Sidebar Desktop */}

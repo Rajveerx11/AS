@@ -222,7 +222,7 @@ const TodayView: React.FC = () => {
                     background: isMarked ? 'rgba(30, 41, 59, 0.3)' : 'rgba(30, 41, 59, 0.6)'
                   }}
                 >
-                  <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     {/* Info */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
