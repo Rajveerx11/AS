@@ -25,6 +25,8 @@ const SubjectsView: React.FC = () => {
   const [editTarget, setEditTarget] = useState(75);
   const [editTheoryClasses, setEditTheoryClasses] = useState(0);
   const [editPracticalClasses, setEditPracticalClasses] = useState(0);
+  const [editTheoryAttended, setEditTheoryAttended] = useState(0);
+  const [editPracticalAttended, setEditPracticalAttended] = useState(0);
 
   // History state
   const [viewingSubject, setViewingSubject] = useState<Subject | null>(null);
@@ -93,6 +95,8 @@ const SubjectsView: React.FC = () => {
     setEditTarget(subject.required_percentage);
     setEditTheoryClasses(subject.total_theory_classes || 0);
     setEditPracticalClasses(subject.total_practical_classes || 0);
+    setEditTheoryAttended(subject.attended_theory_classes || 0);
+    setEditPracticalAttended(subject.attended_practical_classes || 0);
   }, []);
 
   const handleCancelEdit = useCallback(() => {
@@ -102,6 +106,8 @@ const SubjectsView: React.FC = () => {
     setEditTarget(75);
     setEditTheoryClasses(0);
     setEditPracticalClasses(0);
+    setEditTheoryAttended(0);
+    setEditPracticalAttended(0);
   }, []);
 
   const handleSaveEdit = async (e: React.FormEvent) => {
@@ -115,7 +121,9 @@ const SubjectsView: React.FC = () => {
         faculty_name: editFaculty.trim(),
         required_percentage: editTarget,
         total_theory_classes: editTheoryClasses,
-        total_practical_classes: editPracticalClasses
+        total_practical_classes: editPracticalClasses,
+        attended_theory_classes: editTheoryAttended,
+        attended_practical_classes: editPracticalAttended
       });
       setEditingSubject(null);
       setEditName('');
@@ -123,6 +131,8 @@ const SubjectsView: React.FC = () => {
       setEditTarget(75);
       setEditTheoryClasses(0);
       setEditPracticalClasses(0);
+      setEditTheoryAttended(0);
+      setEditPracticalAttended(0);
       await loadData();
     } catch (error) {
       console.error('Error updating subject:', error);
@@ -326,29 +336,58 @@ const SubjectsView: React.FC = () => {
                 Most institutions require 75% minimum attendance
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label>Total Theory Classes</label>
-                <input
-                  type="number"
-                  value={editTheoryClasses}
-                  onChange={(e) => setEditTheoryClasses(parseInt(e.target.value) || 0)}
-                  min="0"
-                  placeholder="0 = auto-count"
-                />
-                <p className="text-xs text-slate-500 mt-1">0 = auto-count from records</p>
+            {/* Theory Classes Section */}
+            <div className="p-4 rounded-xl" style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)' }}>
+              <h4 className="text-sm font-semibold text-blue-400 mb-3">Theory Classes</h4>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label>Total Conducted</label>
+                  <input
+                    type="number"
+                    value={editTheoryClasses}
+                    onChange={(e) => setEditTheoryClasses(parseInt(e.target.value) || 0)}
+                    min="0"
+                  />
+                </div>
+                <div>
+                  <label>Attended</label>
+                  <input
+                    type="number"
+                    value={editTheoryAttended}
+                    onChange={(e) => setEditTheoryAttended(parseInt(e.target.value) || 0)}
+                    min="0"
+                    max={editTheoryClasses}
+                  />
+                </div>
               </div>
-              <div>
-                <label>Total Practical Classes</label>
-                <input
-                  type="number"
-                  value={editPracticalClasses}
-                  onChange={(e) => setEditPracticalClasses(parseInt(e.target.value) || 0)}
-                  min="0"
-                  placeholder="0 = auto-count"
-                />
-                <p className="text-xs text-slate-500 mt-1">0 = auto-count from records</p>
+              <p className="text-xs text-slate-500 mt-2">Set Total to 0 to auto-count from daily records</p>
+            </div>
+
+            {/* Practical Classes Section */}
+            <div className="p-4 rounded-xl" style={{ background: 'rgba(139, 92, 246, 0.1)', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
+              <h4 className="text-sm font-semibold text-purple-400 mb-3">Practical Classes</h4>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label>Total Conducted</label>
+                  <input
+                    type="number"
+                    value={editPracticalClasses}
+                    onChange={(e) => setEditPracticalClasses(parseInt(e.target.value) || 0)}
+                    min="0"
+                  />
+                </div>
+                <div>
+                  <label>Attended</label>
+                  <input
+                    type="number"
+                    value={editPracticalAttended}
+                    onChange={(e) => setEditPracticalAttended(parseInt(e.target.value) || 0)}
+                    min="0"
+                    max={editPracticalClasses}
+                  />
+                </div>
               </div>
+              <p className="text-xs text-slate-500 mt-2">Set Total to 0 to auto-count from daily records</p>
             </div>
             <div className="flex justify-end gap-3 pt-4">
               <button type="button" onClick={handleCancelEdit} className="btn-secondary" disabled={saving}>

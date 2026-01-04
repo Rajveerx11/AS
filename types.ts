@@ -10,6 +10,8 @@ export interface Subject {
   required_percentage: number;
   total_theory_classes: number;
   total_practical_classes: number;
+  attended_theory_classes: number;
+  attended_practical_classes: number;
   archived: boolean;
   created_at: string;
 }

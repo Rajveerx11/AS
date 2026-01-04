@@ -24,9 +24,10 @@ export const calculateAttendance = (
 
   if (type === 'theory' && subject.total_theory_classes > 0) {
     total = subject.total_theory_classes;
-    // attended stays from records, but total is manual
+    attended = subject.attended_theory_classes || 0;
   } else if (type === 'practical' && subject.total_practical_classes > 0) {
     total = subject.total_practical_classes;
+    attended = subject.attended_practical_classes || 0;
   }
 
   const percentage = total === 0 ? 100 : (attended / total) * 100;

@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS subjects (
   required_percentage INTEGER DEFAULT 75,
   total_theory_classes INTEGER DEFAULT 0,
   total_practical_classes INTEGER DEFAULT 0,
+  attended_theory_classes INTEGER DEFAULT 0,
+  attended_practical_classes INTEGER DEFAULT 0,
   archived BOOLEAN DEFAULT FALSE,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
